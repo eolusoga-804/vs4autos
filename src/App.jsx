@@ -4,6 +4,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Navbar from "./components/Navbar/Navbar";
 import MobileSidebar from "./components/MobileSidebar/MobileSidebar";
 import Home from "./pages/Home/Home";
+import Services from "./pages/Services/Services";
 import Footer from "./components/Footer/Footer";
 
 function App() {
@@ -26,7 +27,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
 
-        <Route path="/services" element={<div>Services</div>} />
+        <Route path="/services" element={<Services />} />
 
         <Route path="/contact" element={<div>Contact</div>} />
 
