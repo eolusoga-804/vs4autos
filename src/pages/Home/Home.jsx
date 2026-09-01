@@ -1,10 +1,13 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faArrowRight,
+  faBatteryFull,
   faCarSide,
-  faLocationDot,
+  faCircleCheck,
+  faGears,
+  faMagnifyingGlass,
   faScrewdriverWrench,
-  faStar,
+  faWrench,
 } from "@fortawesome/free-solid-svg-icons";
 import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import { Link } from "react-router-dom";
@@ -28,6 +31,15 @@ const heroSlides = [
       "https://images.pexels.com/photos/8478243/pexels-photo-8478243.jpeg?cs=srgb&dl=pexels-19x14-8478243.jpg&fm=jpg",
     alt: "Mechanic carrying out vehicle maintenance",
   },
+];
+
+const serviceIcons = [
+  faGears,
+  faScrewdriverWrench,
+  faWrench,
+  faMagnifyingGlass,
+  faCarSide,
+  faBatteryFull,
 ];
 
 function Home() {
@@ -64,7 +76,7 @@ function Home() {
 
             <h1 className="home-hero__title" id="home-hero-title">
               Professional car care.
-              <span> Delivered to you.</span>
+              <span>Delivered to you.</span>
             </h1>
 
             <p className="home-hero__description">
@@ -99,13 +111,13 @@ function Home() {
 
             <div className="home-hero__trust">
               <div className="home-hero__trust-item">
-                <FontAwesomeIcon icon={faStar} aria-hidden="true" />
+                <FontAwesomeIcon icon={faCircleCheck} aria-hidden="true" />
 
                 <span>5-star customer service</span>
               </div>
 
               <div className="home-hero__trust-item">
-                <FontAwesomeIcon icon={faLocationDot} aria-hidden="true" />
+                <FontAwesomeIcon icon={faCircleCheck} aria-hidden="true" />
 
                 <span>{business.location.serviceArea}</span>
               </div>
@@ -123,7 +135,6 @@ function Home() {
 
         <div className="home-hero__scroll">
           <span>Scroll to explore</span>
-
           <span className="home-hero__scroll-line" />
         </div>
       </section>
@@ -135,7 +146,7 @@ function Home() {
 
             <h2>
               The garage comes
-              <span> to you.</span>
+              <span>to you.</span>
             </h2>
           </div>
 
@@ -155,6 +166,56 @@ function Home() {
         </div>
       </section>
 
+      <section className="home-services" aria-labelledby="home-services-title">
+        <div className="home-services__inner container">
+          <div className="home-services__heading">
+            <span className="home-services__eyebrow">What we do</span>
+
+            <h2 id="home-services-title">
+              Complete vehicle care.
+              <span> Wherever you are.</span>
+            </h2>
+
+            <p>
+              From routine servicing to diagnostics, repairs and maintenance,
+              our mobile service is designed around your vehicle and your
+              schedule.
+            </p>
+          </div>
+
+          <div className="home-services__grid">
+            {business.services.map((service, index) => (
+              <article className="home-services__card" key={service.name}>
+                <div className="home-services__card-top">
+                  <span className="home-services__number">0{index + 1}</span>
+
+                  <span className="home-services__icon">
+                    <FontAwesomeIcon
+                      icon={serviceIcons[index]}
+                      aria-hidden="true"
+                    />
+                  </span>
+                </div>
+
+                <h3>{service.name}</h3>
+
+                <p>{service.description}</p>
+
+                <Link
+                  className="home-services__card-link"
+                  to="/services"
+                  aria-label={`Learn more about ${service.name}`}
+                >
+                  <span>Learn more</span>
+
+                  <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="home-benefits">
         <div className="home-benefits__inner container">
           <div className="home-benefits__heading">
@@ -164,7 +225,7 @@ function Home() {
 
             <h2>
               Professional service.
-              <span> Less disruption.</span>
+              <span>Less disruption.</span>
             </h2>
           </div>
 
@@ -182,6 +243,42 @@ function Home() {
                 <h3>{benefit}</h3>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="home-quote">
+        <div className="home-quote__inner container">
+          <div className="home-quote__content">
+            <span className="home-quote__eyebrow">
+              Free, no-obligation quote
+            </span>
+
+            <h2>
+              Tell us about
+              <span>your vehicle.</span>
+            </h2>
+
+            <p>
+              Send your vehicle registration and postcode and we'll provide a
+              free, no-obligation quote for the work you need.
+            </p>
+          </div>
+
+          <div className="home-quote__actions">
+            <div className="home-quote__offer">
+              <span>Full service</span>
+
+              <strong>{business.offers.fullServiceFrom}</strong>
+
+              <small>Starting price</small>
+            </div>
+
+            <Link className="home-quote__button" to="/contact">
+              <span>Request a Quote</span>
+
+              <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>
