@@ -3,14 +3,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 
 import Navbar from "./components/Navbar/Navbar";
 import MobileSidebar from "./components/MobileSidebar/MobileSidebar";
-
-function PlaceholderPage({ title }) {
-  return (
-    <main className="container">
-      <h1>{title}</h1>
-    </main>
-  );
-}
+import Home from "./pages/Home/Home";
 
 function App() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -30,19 +23,13 @@ function App() {
       <MobileSidebar isOpen={isMobileMenuOpen} onClose={closeMobileMenu} />
 
       <Routes>
-        <Route path="/" element={<PlaceholderPage title="Vs4autos Home" />} />
+        <Route path="/" element={<Home />} />
 
-        <Route
-          path="/services"
-          element={<PlaceholderPage title="Vs4autos Services" />}
-        />
+        <Route path="/services" element={<div>Services</div>} />
 
-        <Route
-          path="/contact"
-          element={<PlaceholderPage title="Contact Vs4autos" />}
-        />
+        <Route path="/contact" element={<div>Contact</div>} />
 
-        <Route path="*" element={<PlaceholderPage title="Page Not Found" />} />
+        <Route path="*" element={<div>Page Not Found</div>} />
       </Routes>
     </BrowserRouter>
   );
