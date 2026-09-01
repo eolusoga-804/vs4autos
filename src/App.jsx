@@ -5,6 +5,7 @@ import Navbar from "./components/Navbar/Navbar";
 import MobileSidebar from "./components/MobileSidebar/MobileSidebar";
 import Home from "./pages/Home/Home";
 import Services from "./pages/Services/Services";
+import Contact from "./pages/Contact/Contact";
 import Footer from "./components/Footer/Footer";
 
 function App() {
@@ -29,7 +30,7 @@ function App() {
 
         <Route path="/services" element={<Services />} />
 
-        <Route path="/contact" element={<div>Contact</div>} />
+        <Route path="/contact" element={<Contact />} />
 
         <Route path="*" element={<div>Page Not Found</div>} />
       </Routes>
