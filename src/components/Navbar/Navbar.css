@@ -86,6 +86,11 @@
   transform-origin: left;
 }
 
+.navbar__link.active {
+  color: var(--color-red);
+  transform: scale(1.45);
+}
+
 .navbar__actions {
   display: flex;
   align-items: center;

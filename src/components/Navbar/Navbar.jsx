@@ -1,6 +1,6 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCarSide, faChevronRight } from "@fortawesome/free-solid-svg-icons";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 
 import business from "../../config/business";
 import "./Navbar.css";
@@ -22,25 +22,25 @@ function Navbar({ onMenuOpen }) {
         </Link>
 
         <nav className="navbar__navigation" aria-label="Main navigation">
-          <Link className="navbar__link navbar__link--active" to="/">
+          <NavLink className="navbar__link" to="/" end>
             Home
-          </Link>
+          </NavLink>
 
-          <Link className="navbar__link" to="/services">
+          <NavLink className="navbar__link" to="/services">
             Services
-          </Link>
+          </NavLink>
 
-          <Link className="navbar__link" to="/contact">
+          <NavLink className="navbar__link" to="/contact">
             Contact
-          </Link>
+          </NavLink>
         </nav>
 
         <div className="navbar__actions">
-          <Link className="navbar__quote" to="/contact">
+          <NavLink className="navbar__quote" to="/contact">
             <span>Get a Quote</span>
 
             <FontAwesomeIcon icon={faChevronRight} aria-hidden="true" />
-          </Link>
+          </NavLink>
 
           <button
             className="navbar__menu-button"
