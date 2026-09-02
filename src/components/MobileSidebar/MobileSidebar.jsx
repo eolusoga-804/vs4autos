@@ -74,6 +74,15 @@ function MobileSidebar({ isOpen, onClose }) {
 
           <Link
             className="mobile-sidebar__link"
+            to="/about"
+            onClick={handleNavigation}
+          >
+            <span>About</span>
+            <FontAwesomeIcon icon={faRightLong} />
+          </Link>
+
+          <Link
+            className="mobile-sidebar__link"
             to="/services"
             onClick={handleNavigation}
           >

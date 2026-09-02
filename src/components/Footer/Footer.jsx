@@ -90,6 +90,7 @@ function Footer() {
           >
             <nav className="footer__links" aria-label="Footer navigation">
               <Link to="/">Home</Link>
+              <Link to="/about">About</Link>
               <Link to="/services">Services</Link>
               <Link to="/contact">Contact</Link>
             </nav>

@@ -26,6 +26,10 @@ function Navbar({ onMenuOpen }) {
             Home
           </NavLink>
 
+          <NavLink className="navbar__link" to="/about">
+            About
+          </NavLink>
+
           <NavLink className="navbar__link" to="/services">
             Services
           </NavLink>
